@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Restaurant — Home</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --brand:#ff5a3c;
+      --muted:#6c757d;
+      --card-bg: #fff8f6;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #fff 0%, #fff6f4 100%);
+      color:#222;
+    }
+    .hero{
+      background: linear-gradient(90deg, rgba(255,90,60,0.07), rgba(255,90,60,0.02));
+      padding: 4rem 0;
+    }
+    .logo{
+      font-weight:800;
+      color:var(--brand);
+      letter-spacing: .5px;
+    }
+    .dish-card {
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(40,40,60,0.06);
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff, #fffefc);
+    }
+    .dish-img{
+      height:160px;
+      object-fit:cover;
+      width:100%;
+      display:block;
+    }
+    .rating-stars .fa-star{ color: #e6a600; cursor:pointer; }
+    .badge-brand{ background:var(--brand); color:white; }
+    .cart-badge{ position:relative; }
+    .footer{
+      background:#111827;
+      color:#cbd5e1;
+      padding:2rem 0;
+    }
+    /* small helpers */
+    .muted { color: var(--muted); }
+    .pointer { cursor:pointer; }
+    .small-note { font-size:.9rem; color:#58606b; }
+    @media (max-width:576px){
+      .dish-img{ height:140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <div class="logo fs-4 me-2"><i class="fa-solid fa-utensils"></i> Happy Restaurant</div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <button class="btn btn-outline-danger position-relative" id="openCartBtn">
+            <i class="fa fa-shopping-cart"></i> Cart <span id="cartCountBadge" class="badge bg-danger ms-1">0</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h1 class="display-5">Delicious food, delivered to your door</h1>
+        <p class="lead muted">Happy Restaurant — Order online for fast home delivery. Fresh ingredients, careful preparation and contact-free delivery.</p>
+        <div class="mt-4">
+          <a href="#menu" class="btn btn-danger btn-lg me-2">Order Now</a>
+          <a href="#about" class="btn btn-outline-secondary btn-lg">Learn More</a>
+        </div>
+        <div class="mt-4 small-note">Tip: Use the "Get images" button in menu to quickly open Google Images and copy an image URL for a dish.</div>
+      </div>
+      <div class="col-lg-6" data-aos="zoom-in">
+        <div class="card p-3 dish-card">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1600891963938-96b5f3c4e1c8?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&s=8c1b4c57a5d2b8a3a2a3c1e63c6a8b9f" alt="Delicious food">
+          <div class="card-body">
+            <h5 class="card-title">Chef's Special — Today's Favorite</h5>
+            <p class="muted mb-1">Handcrafted flavors with seasonal ingredients.</p>
+            <div class="d-flex align-items-center justify-content-between">
+              <div><span class="badge badge-brand px-3 py-2">Free Pickup</span> <small class="ms-2 muted">Delivery from ₹60</small></div>
+              <div><strong class="fs-5">₹249</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /.container -->
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h3>About Happy Restaurant</h3>
+        <p class="muted">Happy Restaurant is your neighborhood eatery offering a curated menu of comfort foods and seasonal specialties. We focus on fast deliveries, hygienic packing and friendly service.</p>
+        <ul>
+          <li>Contact-free delivery</li>
+          <li>Secure online payments</li>
+          <li>Real-time order updates</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="card p-3 dish-card">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1543352634-7b9a3dd1aef1?q=80&w=1500&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a2f0f8a4a1b2f5d6e6c3a4b5e6f7c8d" alt="About image">
+          <div class="card-body">
+            <h5 class="card-title">Community & Taste</h5>
+            <p class="muted">We partner with local suppliers and follow sustainable practices wherever possible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-5 bg-white">
+  <div class="container" data-aos="fade-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Menu</h3>
+      <div>
+        <input id="searchMenu" class="form-control form-control-sm d-inline-block me-2" style="width:220px" placeholder="Search dishes...">
+        <button id="clearRatings" class="btn btn-outline-secondary btn-sm">Reset Ratings</button>
+      </div>
+    </div>
+
+    <div id="menuGrid" class="row g-4">
+      <!-- Menu items generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <h3>Services</h3>
+    <div class="row mt-3">
+      <div class="col-md-4" data-aos="flip-left">
+        <div class="p-4 dish-card h-100">
+          <h5>Home Delivery</h5>
+          <p class="muted">Fast door delivery with contactless drop-off. Track your order by QR code.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="p-4 dish-card h-100">
+          <h5>Order Ahead</h5>
+          <p class="muted">Pre-order for a specific time, perfect for events and meetings.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="p-4 dish-card h-100">
+          <h5>Catering & Bulk</h5>
+          <p class="muted">Custom menus for parties and corporate lunches. Contact for a quote.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / WEB3FORMS -->
+<section id="contact" class="py-5 bg-light">
+  <div class="container" data-aos="fade-up">
+    <h3>Contact & Reach Us</h3>
+    <div class="row">
+      <div class="col-lg-6">
+        <!-- Web3Forms contact -->
+        <div class="card p-4 dish-card">
+          <h5>Send us a message</h5>
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="mt-3">
+            <input type="hidden" name="access_key" value="bf614fe7-7a6e-4809-b36e-d5c41c6729ad" />
+            <input type="hidden" name="subject" value="New contact from Happy Restaurant website">
+            <div class="mb-2">
+              <label class="form-label">Name</label>
+              <input class="form-control" name="name" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Email</label>
+              <input class="form-control" name="email" type="email" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Phone</label>
+              <input class="form-control" name="phone" type="tel" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Message</label>
+              <textarea name="message" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-danger">Send Message</button>
+              <button type="reset" class="btn btn-outline-secondary">Reset</button>
+            </div>
+            <small class="mt-2 d-block small-note">We use Web3Forms to receive messages. You'll get an email confirmation if configured in Web3Forms dashboard.</small>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card p-3 dish-card">
+          <h5>Contact Info</h5>
+          <p class="muted mb-1"><strong>Address:</strong> 123 Food Street, Your City</p>
+          <p class="muted mb-1"><strong>Phone:</strong> +91 98765 43210</p>
+          <p class="muted mb-1"><strong>Hours:</strong> Daily 10:00 — 23:00</p>
+          <hr/>
+          <h6>Order by phone</h6>
+          <p class="muted small-note">Prefer to place an order by phone? Call us and we'll confirm quickly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <h5>Happy Restaurant</h5>
+        <p class="muted">Fresh food, fast delivery. Follow us on social media for offers.</p>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <small>© <span id="year"></span> Happy Restaurant — All rights reserved</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART / CHECKOUT OFFCANVAS -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItems" class="list-group mb-3"></div>
+
+    <div class="mt-auto">
+      <div class="d-flex justify-content-between mb-2">
+        <div>Subtotal</div>
+        <div><strong id="subtotalText">₹0</strong></div>
+      </div>
+      <div class="d-flex justify-content-between mb-2 align-items-center">
+        <div>
+          <label class="form-check-label me-2">Door delivery</label>
+          <input id="deliveryToggle" class="form-check-input" type="checkbox" />
+        </div>
+        <div><small id="deliveryFeeText">Delivery ₹0</small></div>
+      </div>
+
+      <div class="d-flex justify-content-between mb-3">
+        <div><strong>Total</strong></div>
+        <div><strong id="totalText">₹0</strong></div>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-danger w-100 mb-2">Checkout</button>
+      <button id="clearCart" class="btn btn-outline-secondary w-100">Clear Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER CHECKOUT MODAL -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="bf614fe7-7a6e-4809-b36e-d5c41c6729ad" />
+        <input type="hidden" name="subject" value="New order — Happy Restaurant" />
+        <input type="hidden" name="order_data" id="order_data_input" />
+        <div class="modal-header">
+          <h5 class="modal-title">Complete your order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Full name</label>
+            <input class="form-control" name="name" required />
+          </div>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input class="form-control" name="phone" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" name="email" type="email" required />
+            </div>
+          </div>
+
+          <div class="mb-2 mt-2">
+            <label class="form-label">Delivery address</label>
+            <textarea class="form-control" name="address" rows="2" required></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Order notes (optional)</label>
+            <input class="form-control" name="notes" />
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="payment_method" value="cod" id="payCOD" checked>
+              <label class="form-check-label" for="payCOD">Cash on Delivery</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="payment_method" value="online" id="payOnline">
+              <label class="form-check-label" for="payOnline">Online Payment (Demo)</label>
+            </div>
+          </div>
+
+          <div class="alert alert-light small-note">
+            Demo payment: If "Online Payment" is chosen, we'll show a mock payment flow. Replace with your Stripe/Razorpay integration in production.
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-danger" id="placeOrderBtn">Place Order</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MOCK MODAL (Shown when online payment selected) -->
+<div class="modal fade" id="paymentModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Mock Payment</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="muted">This is a demo payment flow. Replace this with a real payment SDK / redirect in production.</p>
+        <button id="mockPayBtn" class="btn btn-danger w-100">Pay ₹<span id="mockPayAmount">0</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS: jQuery, Bootstrap, AOS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+/* ============================
+   App data (sample menu)
+   ============================ */
+const MENU = [
+  { id: 'd1', title:'Margherita Pizza', desc:'Classic cheese & tomato', price:199, img:'https://images.unsplash.com/photo-1548365328-44b6f0b55e6e?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a3e7d8a9d1ef17c' },
+  { id: 'd2', title:'Paneer Butter Masala', desc:'Creamy spiced paneer', price:229, img:'https://images.unsplash.com/photo-1604908177522-47f7d0ea2e13?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f4aa3b8c2d4c9b2' },
+  { id: 'd3', title:'Veg Biryani', desc:'Aromatic basmati with vegetables', price:179, img:'https://images.unsplash.com/photo-1604908176965-6c2c9f9f7a01?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=beda2b1f1a3c5e6b' },
+  { id: 'd4', title:'Garlic Bread', desc:'Crispy, buttery', price:69, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=c0fea6c6a0c4b7a1' },
+  { id: 'd5', title:'Chocolate Brownie', desc:'Warm & gooey', price:99, img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b3f9f4a1a6b4c2e' }
+];
+
+// Delivery fee and thresholds
+const DELIVERY_FEE = 40;
+const FREE_DELIVERY_MIN = 500;
+
+/* ============================
+   Utility + Storage
+   ============================ */
+function saveState(key, value){
+  localStorage.setItem(key, JSON.stringify(value));
+}
+function loadState(key, fallback){
+  const val = localStorage.getItem(key);
+  return val ? JSON.parse(val) : fallback;
+}
+
+/* ============================
+   Ratings system
+   ============================ */
+const RATINGS_KEY = 'hr_ratings_v1';
+let ratings = loadState(RATINGS_KEY, {}); // {dishId: [stars, ...]}
+
+function getAverageRating(dishId){
+  const arr = ratings[dishId] || [];
+  if(arr.length === 0) return 0;
+  return Math.round((arr.reduce((a,b)=>a+b,0)/arr.length)*10)/10;
+}
+
+/* ============================
+   Cart system
+   ============================ */
+const CART_KEY = 'hr_cart_v1';
+let cart = loadState(CART_KEY, {}); // {dishId: qty}
+
+function addToCart(dishId){
+  cart[dishId] = (cart[dishId] || 0) + 1;
+  saveState(CART_KEY, cart);
+  refreshCartUI();
+}
+
+function removeFromCart(dishId){
+  if(cart[dishId]) delete cart[dishId];
+  saveState(CART_KEY, cart);
+  refreshCartUI();
+}
+
+function setQty(dishId, qty){
+  if(qty <= 0) delete cart[dishId];
+  else cart[dishId] = qty;
+  saveState(CART_KEY, cart);
+  refreshCartUI();
+}
+
+function clearCart(){
+  cart = {};
+  saveState(CART_KEY, cart);
+  refreshCartUI();
+}
+
+function cartSubtotal(){
+  let sum = 0;
+  for(const id of Object.keys(cart)){
+    const item = MENU.find(m => m.id === id);
+    if(item) sum += item.price * cart[id];
+  }
+  return sum;
+}
+
+/* ============================
+   Rendering menu
+   ============================ */
+function renderMenu(filter=""){
+  const container = $('#menuGrid').empty();
+  const q = filter.trim().toLowerCase();
+  const list = MENU.filter(m=> !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q));
+
+  list.forEach(item=>{
+    const avg = getAverageRating(item.id);
+    const card = $(`
+      <div class="col-sm-6 col-md-4">
+        <div class="p-3 dish-card h-100">
+          <img src="${item.img}" alt="${item.title}" class="dish-img mb-2"/>
+          <div>
+            <h5 class="mb-1">${item.title} <small class="text-muted fs-6">₹${item.price}</small></h5>
+            <p class="muted mb-1">${item.desc}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="rating-stars small" data-id="${item.id}" title="Rate this dish">
+                  ${[1,2,3,4,5].map(i=>`<i class="fa fa-star ${i <= Math.round(avg) ? 'checked' : ''}" data-star="${i}"></i>`).join('')}
+                </div>
+                <div class="small-note">Avg: <strong class="avg-rating">${avg || '—'}</strong> (${(ratings[item.id] || []).length})</div>
+              </div>
+              <div class="text-end">
+                <button class="btn btn-sm btn-outline-secondary me-1 btn-get-images" data-term="${encodeURIComponent(item.title)}"><i class="fa fa-image"></i> Get images</button>
+                <button class="btn btn-sm btn-danger addCart" data-id="${item.id}"><i class="fa fa-cart-plus"></i> Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`);
+    container.append(card);
+  });
+}
+
+/* ============================
+   Cart UI
+   ============================ */
+function refreshCartUI(){
+  const itemsDiv = $('#cartItems').empty();
+  const keys = Object.keys(cart);
+  if(keys.length === 0) {
+    itemsDiv.append('<div class="text-center muted">Your cart is empty</div>');
+  } else {
+    keys.forEach(id=>{
+      const item = MENU.find(m=>m.id===id);
+      const qty = cart[id];
+      const row = $(`
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div><strong>${item.title}</strong></div>
+            <div class="small-note">₹${item.price} x ${qty} = ₹${item.price * qty}</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <input type="number" min="1" class="form-control form-control-sm qtyInput" style="width:80px" data-id="${id}" value="${qty}"/>
+            <button class="btn btn-sm btn-outline-danger removeItem" data-id="${id}"><i class="fa fa-trash"></i></button>
+          </div>
+        </div>
+      `);
+      itemsDiv.append(row);
+    });
+  }
+
+  // totals
+  $('#cartCountBadge').text(Object.keys(cart).reduce((a,b)=>a+cart[b],0));
+  $('#subtotalText').text('₹' + cartSubtotal());
+
+  updateDeliveryFeeText();
+  const total = computeTotal();
+  $('#totalText').text('₹' + total);
+}
+
+/* delivery */
+function computeDeliveryFee(){
+  const sub = cartSubtotal();
+  if(sub === 0) return 0;
+  if(sub >= FREE_DELIVERY_MIN) return 0;
+  const deliverySelected = $('#deliveryToggle').is(':checked');
+  return deliverySelected ? DELIVERY_FEE : 0;
+}
+function computeTotal(){
+  return cartSubtotal() + computeDeliveryFee();
+}
+function updateDeliveryFeeText(){
+  const fee = computeDeliveryFee();
+  $('#deliveryFeeText').text(fee === 0 ? 'Delivery ₹0' : 'Delivery ₹' + fee);
+}
+
+/* ============================
+   Ratings interactions
+   ============================ */
+$(document).on('click', '.rating-stars .fa-star', function(){
+  const star = Number($(this).data('star'));
+  const parent = $(this).closest('.rating-stars');
+  const dishId = parent.data('id');
+  if(!ratings[dishId]) ratings[dishId] = [];
+  ratings[dishId].push(star);
+  saveState(RATINGS_KEY, ratings);
+  // update display
+  parent.find('.fa-star').each(function(){
+    const s = Number($(this).data('star'));
+    $(this).toggleClass('checked', s <= Math.round(getAverageRating(dishId)));
+  });
+  parent.next('.small-note').find('.avg-rating').text(getAverageRating(dishId));
+  renderMenu($('#searchMenu').val());
+});
+
+/* ============================
+   Menu interactions (add to cart, get images)
+   ============================ */
+$(document).on('click', '.addCart', function(){
+  const id = $(this).data('id');
+  addToCart(id);
+  // small animation: flash
+  $(this).prop('disabled', true).html('<i class="fa fa-check"></i> Added');
+  setTimeout(()=>$(this).prop('disabled', false).html('<i class="fa fa-cart-plus"></i> Add'), 900);
+});
+
+$(document).on('click', '.btn-get-images', function(){
+  const term = $(this).data('term') || '';
+  // open Google Images search in new tab to let user pick image URL manually
+  const url = 'https://www.google.com/search?tbm=isch&q=' + term;
+  window.open(url, '_blank');
+});
+
+/* cart qty and remove */
+$(document).on('change', '.qtyInput', function(){
+  const id = $(this).data('id');
+  const val = parseInt($(this).val()||'0',10);
+  setQty(id, val);
+});
+$(document).on('click', '.removeItem', function(){
+  const id = $(this).data('id');
+  removeFromCart(id);
+});
+
+/* ============================
+   Checkout flow
+   ============================ */
+const cartCanvas = new bootstrap.Offcanvas(document.getElementById('cartCanvas'));
+$('#openCartBtn').on('click', ()=> cartCanvas.show());
+
+$('#deliveryToggle').on('change', ()=> {
+  refreshCartUI();
+});
+
+$('#clearCart').on('click', ()=>{
+  if(confirm('Clear cart?')) clearCart();
+});
+
+$('#checkoutBtn').on('click', ()=>{
+  if(Object.keys(cart).length === 0){
+    alert('Your cart is empty.');
+    return;
+  }
+  // prepare order summary for hidden input
+  const orderDetails = {
+    items: Object.keys(cart).map(id=>{
+      const item = MENU.find(m=>m.id===id);
+      return { id, title:item.title, price:item.price, qty:cart[id] };
+    }),
+    subtotal: cartSubtotal(),
+    delivery: computeDeliveryFee(),
+    total: computeTotal(),
+    deliverySelected: $('#deliveryToggle').is(':checked'),
+    createdAt: new Date().toISOString()
+  };
+  $('#order_data_input').val(JSON.stringify(orderDetails));
+  const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+  modal.show();
+});
+
+$('#orderForm').on('submit', function(e){
+  // If online payment selected, show mock payment modal first
+  const payment = $(this).find('input[name="payment_method"]:checked').val();
+  if(payment === 'online'){
+    e.preventDefault();
+    // show payment modal, after success submit the form (simulate)
+    $('#mockPayAmount').text(computeTotal());
+    const payModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+    payModal.show();
+
+    $('#mockPayBtn').off('click').on('click', function(){
+      $(this).prop('disabled', true).text('Processing...');
+      setTimeout(()=>{
+        $(this).text('Paid ✓');
+        // After mock payment, submit the form programmatically to Web3Forms
+        // You may also want to add fields like transaction id in a real integration
+        $('#orderForm')[0].submit();
+      }, 1200);
+    });
+
+  } else {
+    // payment = cod, allow normal submit; web3forms will process it
+    // Let it submit (no preventDefault)
+  }
+});
+
+/* After order submit (web3forms will redirect or return 200). For demo we reset cart on form submit */
+$('#orderForm').on('reset', ()=>{
+  clearCart();
+});
+
+/* ============================
+   Misc: search, reset ratings, year
+   ============================ */
+$('#searchMenu').on('input', function(){ renderMenu($(this).val()); });
+$('#clearRatings').on('click', function(){
+  if(confirm('Reset all saved ratings? (this is stored locally)')) {
+    ratings = {};
+    saveState(RATINGS_KEY, ratings);
+    renderMenu($('#searchMenu').val());
+    alert('Ratings reset.');
+  }
+});
+$('#year').text(new Date().getFullYear());
+
+/* ============================
+   Init
+   ============================ */
+$(function(){
+  AOS.init({ duration:700, once:true });
+  renderMenu();
+  refreshCartUI();
+});
+
+/* When web3forms returns success, you might want to clear cart by checking a URL param.
+   (Optional) */
+(function(){
+  const params = new URLSearchParams(location.search);
+  if(params.get('form') === 'success'){
+    // example: ?form=success
+    clearCart();
+    // show a friendly toast or alert
+    setTimeout(()=>alert('Thank you! Your order has been received.'), 300);
+  }
+})();
+</script>
+
+</body>
+</html>
